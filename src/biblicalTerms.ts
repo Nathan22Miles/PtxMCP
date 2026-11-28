@@ -31,6 +31,7 @@ interface Term {
     id: string
     strong: string[]
     transliteration: string
+    domain: string
     category: string
     language: string
     definition: string
@@ -144,6 +145,7 @@ function parseTerms(xml: string): Term[] {
             id,
             strong,
             transliteration,
+            domain: element(body, "Domain"),
             category: element(body, "Category"),
             language: element(body, "Language"),
             definition,
@@ -361,6 +363,8 @@ export interface TermInfo {
     id: string
     gloss: string
     transliteration: string
+    // Semantic domain, e.g. "person" or "settlement"; empty when the term has none.
+    domain: string
     language: string
     category: string
     strong: string[]
@@ -391,6 +395,7 @@ export function listTerms(termsPath: string): TermInfo[] {
         id: term.id,
         gloss: term.gloss,
         transliteration: term.transliteration,
+        domain: term.domain,
         language: term.language,
         category: term.category,
         strong: term.strong,
