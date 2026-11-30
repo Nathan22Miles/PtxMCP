@@ -111,9 +111,10 @@ function element(body: string, name: string): string {
 
 function parseVerseRefs(body: string): VerseRef[] {
     const unique = new Map<string, VerseRef>()
-    for (const match of body.matchAll(/<Verse>\s*(\d{9})\d{2,5}[^<]*<\/Verse>/g)) {
+    for (const match of body.matchAll(/<Verse>\s*(\d{9})(?:\d{2,5})?(?!\d)[^<]*<\/Verse>/g)) {
         // BBBCCCVVV + word position (dropped): 5 digits in Paratext's lists, 2 in project lists
-        // such as ProjectBiblicalTerms.xml; rare suffixes like "{N:001}" ignored.
+        // such as ProjectBiblicalTerms.xml, none in some older lists such as BiblicalTermsP6NT.xml;
+        // rare suffixes like "{N:001}" ignored.
         const digits = match[1]
         if (unique.has(digits)) continue
         unique.set(digits, {

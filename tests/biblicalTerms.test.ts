@@ -189,6 +189,35 @@ describe("listTerms", () => {
     })
 })
 
+describe("listTerms verse formats", () => {
+    it("reads refs with a 5-digit, 2-digit or no word position", () => {
+        const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ptx-terms-"))
+        const file = path.join(dir, "Terms.xml")
+        fs.writeFileSync(
+            file,
+            [
+                '<?xml version="1.0" encoding="utf-8"?>',
+                "<BiblicalTermsList>",
+                '<Term Id="Abba">',
+                "<References>",
+                "<Verse>04101403600002</Verse>",
+                "<Verse>04500801500</Verse>",
+                "<Verse>048004006</Verse>",
+                "<Verse>048004006</Verse>",
+                "</References>",
+                "</Term>",
+                "</BiblicalTermsList>"
+            ].join("\n")
+        )
+        const [term] = listTerms(file)
+        expect(term.refs).toEqual([
+            { book: "MRK", chapter: 14, verse: 36 },
+            { book: "ROM", chapter: 8, verse: 15 },
+            { book: "GAL", chapter: 4, verse: 6 }
+        ])
+    })
+})
+
 describe("listTermRenderings", () => {
     it.skipIf(!hasAkg)("returns renderings, denials and notes for a project", () => {
         const renderings = listTermRenderings(PROJECTS_ROOT, "AKG-Uni")
