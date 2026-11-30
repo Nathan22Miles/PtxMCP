@@ -363,6 +363,8 @@ export interface BookVerseRef {
 export interface TermInfo {
     id: string
     gloss: string
+    // The list's <Definition>; empty when the term has none.
+    definition: string
     transliteration: string
     // Semantic domain, e.g. "person" or "settlement"; empty when the term has none.
     domain: string
@@ -395,6 +397,7 @@ export function listTerms(termsPath: string): TermInfo[] {
     return loadTerms(termsPath).terms.map((term) => ({
         id: term.id,
         gloss: term.gloss,
+        definition: term.definition,
         transliteration: term.transliteration,
         domain: term.domain,
         language: term.language,
